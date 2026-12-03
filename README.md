@@ -42,6 +42,22 @@ All user function names, parameter names, local variables, and docstrings are de
 | *`Shuffled KV Control`* | *—* | *`11.67%`* `[7.8, 16.0]` |
 | *`Verbatim Raw Code Ceiling`* | *`98.83%`* `[97.3, 100.0]` | *—* |
 
+### C. True Plato's Key: Closed-Form Orthogonal Procrustes Rotation (Zero Training!)
+
+To test the **Platonic Representation Hypothesis** directly (without training any new translator weights), we fit a **100% closed-form orthogonal rotation $R_l \in O(2048)$** per layer (SVD on the 4,000 unlabeled texts — **zero gradient descent, zero new translator parameters**) mapping `TinyLlama-1.1B` (22L, `d=2048`) and `OLMo-2-1B` (16L, `d=2048`) straight into **`SmolLM2`'s frozen `K = 64` KV translator** → frozen `Qwen2.5-1.5B`:
+
+| Worker Family → Frozen `SmolLM2` Translator → Frozen `Qwen2.5` | Alignment Mechanism | `MBPP-8 Standard` (`n=257`) | `MBPP-8 Stripped` (`def f0(v0):`) |
+|---|---|---:|---:|
+| **`OLMo-2-1B`** *(16L, OLMo BPE)* | **Pure Orthogonal Procrustes** *(rigid $R_l$, 0 training)* | **`92.61%`** `[89.1, 95.7]` | **`63.42%`** `[57.2, 69.3]` |
+| **`OLMo-2-1B`** *(16L)* | Closed-Form Ridge Linear *(0 training)* | `85.21%` `[80.9, 89.5]` | `56.42%` `[50.6, 62.7]` |
+| **`OLMo-2-1B`** *(16L)* | 18.5M MLP Hub Distillation *(108s AdamW)* | `89.49%` `[85.6, 93.0]` | **`66.54%`** `[60.7, 72.8]` |
+| **`TinyLlama-1.1B`** *(22L, SentencePiece)* | **Pure Orthogonal Procrustes** *(rigid $R_l$, 0 training)* | **`89.88%`** `[86.4, 93.4]` | **`55.64%`** `[49.4, 61.9]` |
+| **`TinyLlama-1.1B`** *(22L)* | Closed-Form Ridge Linear *(0 training)* | **`90.66%`** `[86.8, 94.2]` | `58.37%` `[52.5, 64.6]` |
+| **`TinyLlama-1.1B`** *(22L)* | 18.5M MLP Hub Distillation *(174s AdamW)* | `90.66%` `[86.8, 94.2]` | **`64.59%`** `[58.4, 70.4]` |
+| *`Shuffled KV Control`* | *—* | *`11.67%`* | *`11.67%`* |
+
+- **A pure rigid orthogonal rotation ($Y = X R_l$) genuinely works:** On `OLMo-2-1B`, closed-form Procrustes hits **`92.61%` Standard** (beating the 18.5M trained MLP by `+3.1 pts`!) and **`63.42%` Stripped** (matching `OLMo-2`'s own Uncapped `Eng-128` at `63.81%`) with **zero gradient descent** and **zero new translator weights**. On `TinyLlama-1.1B`, pure Procrustes hits **`89.88%` Standard / `55.64%` Stripped**, while MLP hub distillation adds `+8.9 pts` on Stripped (`64.59%`).
+
 ---
 
 ## 2. Zero-Shot Wikipedia Retrieval (`HotpotQA-10Doc`, `n = 200`)

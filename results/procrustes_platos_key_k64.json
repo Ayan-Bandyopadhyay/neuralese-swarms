@@ -1,0 +1,112 @@
+{
+  "config": {
+    "anchor_ckpt": "checkpoints/kv_pretrained_k64.pt",
+    "k_slots": 64,
+    "n_align": 4000,
+    "seed": 42,
+    "out_json": "results/procrustes_platos_key_k64.json"
+  },
+  "closed_form_fit_stats": {
+    "tinyllama": {
+      "procrustes_pure_val_cos": 0.6222,
+      "procrustes_gen_val_cos": 0.7049,
+      "ridge_linear_val_cos": 0.8067,
+      "fit_sec": 84.91
+    },
+    "olmo2": {
+      "procrustes_pure_val_cos": 0.6461,
+      "procrustes_gen_val_cos": 0.6255,
+      "ridge_linear_val_cos": 0.7916,
+      "fit_sec": 79.18
+    }
+  },
+  "mbpp8_standard": {
+    "tinyllama_procrustes_pure": {
+      "acc_pct": 89.88,
+      "ci95": [
+        86.38,
+        93.39
+      ]
+    },
+    "tinyllama_procrustes_gen": {
+      "acc_pct": 90.27,
+      "ci95": [
+        86.38,
+        93.77
+      ]
+    },
+    "tinyllama_ridge_linear": {
+      "acc_pct": 90.66,
+      "ci95": [
+        86.77,
+        94.16
+      ]
+    },
+    "olmo2_procrustes_pure": {
+      "acc_pct": 92.61,
+      "ci95": [
+        89.11,
+        95.72
+      ]
+    },
+    "olmo2_procrustes_gen": {
+      "acc_pct": 85.6,
+      "ci95": [
+        81.32,
+        89.88
+      ]
+    },
+    "olmo2_ridge_linear": {
+      "acc_pct": 85.21,
+      "ci95": [
+        80.93,
+        89.49
+      ]
+    }
+  },
+  "mbpp8_stripped": {
+    "tinyllama_procrustes_pure": {
+      "acc_pct": 55.64,
+      "ci95": [
+        49.42,
+        61.87
+      ]
+    },
+    "tinyllama_procrustes_gen": {
+      "acc_pct": 56.42,
+      "ci95": [
+        50.58,
+        62.65
+      ]
+    },
+    "tinyllama_ridge_linear": {
+      "acc_pct": 58.37,
+      "ci95": [
+        52.53,
+        64.59
+      ]
+    },
+    "olmo2_procrustes_pure": {
+      "acc_pct": 63.42,
+      "ci95": [
+        57.2,
+        69.26
+      ]
+    },
+    "olmo2_procrustes_gen": {
+      "acc_pct": 57.59,
+      "ci95": [
+        51.75,
+        63.81
+      ]
+    },
+    "olmo2_ridge_linear": {
+      "acc_pct": 56.42,
+      "ci95": [
+        50.57,
+        62.65
+      ]
+    }
+  },
+  "total_elapsed_sec": 583.9
+}
