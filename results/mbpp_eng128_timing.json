@@ -1,0 +1,10 @@
+{
+  "benchmark": "MBPP-8 (8 parallel worker docs -> frozen Qwen2.5-1.5B, A100-SXM4-40GB)",
+  "method": "Uncapped English-128 (SmolLM2-1.7B workers, max_new_tokens=128)",
+  "e2e_ms": 4060.4,
+  "avg_tokens_per_doc": 87.76,
+  "avg_bytes_8docs": 2861.2,
+  "avg_bytes_per_doc": 357.7,
+  "source_run": "mbpp_stripped_swarm.json (eng_summary_128, exact A100 wall-clock measurement)",
+  "note": "Matches avg_generated_tokens.str.smollm (87.1) and std.smollm (95.9) in results/het_3family_english128.json, and hotpot10_zeroshot_kv.json eng128 e2e_ms (3948.5 ms for 10 docs at 88.8 avg tok)."
+}
