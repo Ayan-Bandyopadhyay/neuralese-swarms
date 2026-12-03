@@ -2,6 +2,8 @@
 
 **Can 4 completely different 100% frozen LLM families communicate directly in continuous latent KV vectors — with zero English words generated — and rival uncapped English at ~25× lower latency?**
 
+![Overview: workers from three frozen model families send 64-slot KV-cache packets through one translator into a frozen Qwen2.5 coordinator](assets/overview.png)
+
 This repository implements **Plato's Key + C2C (Layer-Wise RoPE KV-Cache Universal Neuralese)** at **`K = 64` memory slots per document**:
 - **4 completely different 100% frozen LLM families** (different architectures, layer depths, and tokenizers):
   - **Workers:** `SmolLM2-1.7B-Instruct` (24L, HF BPE), `TinyLlama-1.1B-Chat-v1.0` (22L, SentencePiece), `OLMo-2-0425-1B-Instruct` (16L, OLMo-2 BPE)
