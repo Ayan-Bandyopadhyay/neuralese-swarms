@@ -1,0 +1,213 @@
+{
+  "config": {
+    "anchor_ckpt": "checkpoints/kv_pretrained_k64.pt",
+    "k_slots": 64,
+    "n_align": 4000,
+    "n_hotpot": 200,
+    "seed": 42,
+    "out_json": "results/procrustes_swarm_and_hotpot_k64.json"
+  },
+  "pure_procrustes_fit_stats": {
+    "tinyllama": {
+      "val_cos": 0.6222,
+      "fit_sec": 66.07
+    },
+    "olmo2": {
+      "val_cos": 0.6461,
+      "fit_sec": 63.96
+    }
+  },
+  "mbpp8_standard": {
+    "smollm_anchor": {
+      "acc_pct": 94.55,
+      "ci95": [
+        91.44,
+        97.28
+      ]
+    },
+    "tinyllama_0shot": {
+      "acc_pct": 89.88,
+      "ci95": [
+        86.38,
+        93.39
+      ]
+    },
+    "olmo2_0shot": {
+      "acc_pct": 92.61,
+      "ci95": [
+        89.11,
+        95.72
+      ]
+    },
+    "het_3family_swarm": {
+      "acc_pct": 93.39,
+      "ci95": [
+        90.27,
+        96.5
+      ]
+    },
+    "shuffled_control": {
+      "acc_pct": 11.67,
+      "ci95": [
+        7.78,
+        15.95
+      ]
+    },
+    "paired_diffs_pct": {
+      "het3fam_vs_shuffled": [
+        81.71,
+        77.04,
+        86.38
+      ],
+      "tinyllama_0shot_vs_smollm": [
+        -4.67,
+        -8.17,
+        -1.56
+      ],
+      "olmo2_0shot_vs_smollm": [
+        -1.95,
+        -4.67,
+        0.78
+      ],
+      "het3fam_vs_smollm": [
+        -1.17,
+        -4.28,
+        1.56
+      ]
+    }
+  },
+  "mbpp8_stripped": {
+    "smollm_anchor": {
+      "acc_pct": 69.26,
+      "ci95": [
+        63.8,
+        75.1
+      ]
+    },
+    "tinyllama_0shot": {
+      "acc_pct": 55.64,
+      "ci95": [
+        49.42,
+        61.87
+      ]
+    },
+    "olmo2_0shot": {
+      "acc_pct": 63.42,
+      "ci95": [
+        57.2,
+        69.26
+      ]
+    },
+    "het_3family_swarm": {
+      "acc_pct": 59.53,
+      "ci95": [
+        53.31,
+        65.76
+      ]
+    },
+    "shuffled_control": {
+      "acc_pct": 11.67,
+      "ci95": [
+        7.78,
+        15.56
+      ]
+    },
+    "paired_diffs_pct": {
+      "het3fam_vs_shuffled": [
+        47.86,
+        40.46,
+        54.86
+      ],
+      "tinyllama_0shot_vs_smollm": [
+        -13.62,
+        -19.84,
+        -7.39
+      ],
+      "olmo2_0shot_vs_smollm": [
+        -5.84,
+        -12.45,
+        0.78
+      ],
+      "het3fam_vs_smollm": [
+        -9.73,
+        -14.79,
+        -4.67
+      ]
+    }
+  },
+  "hotpot10": {
+    "smollm_anchor": {
+      "hit1_pct": 46.5,
+      "hit1_ci95": [
+        39.5,
+        53.5
+      ],
+      "recall2_pct": 38.75,
+      "recall2_ci95": [
+        34.25,
+        43.25
+      ]
+    },
+    "tinyllama_procrustes": {
+      "hit1_pct": 48.0,
+      "hit1_ci95": [
+        41.0,
+        55.0
+      ],
+      "recall2_pct": 42.0,
+      "recall2_ci95": [
+        37.25,
+        46.75
+      ]
+    },
+    "olmo2_procrustes": {
+      "hit1_pct": 46.5,
+      "hit1_ci95": [
+        39.5,
+        53.5
+      ],
+      "recall2_pct": 38.5,
+      "recall2_ci95": [
+        33.75,
+        43.5
+      ]
+    },
+    "het_4family_procrustes_swarm": {
+      "hit1_pct": 43.0,
+      "hit1_ci95": [
+        35.5,
+        49.5
+      ],
+      "recall2_pct": 34.25,
+      "recall2_ci95": [
+        29.75,
+        38.5
+      ]
+    },
+    "shuffled_control": {
+      "hit1_pct": 24.5,
+      "hit1_ci95": [
+        18.99,
+        31.0
+      ],
+      "recall2_pct": 22.25,
+      "recall2_ci95": [
+        18.5,
+        26.25
+      ]
+    },
+    "paired_diffs_hit1_pct": {
+      "het4fam_vs_shuffled": [
+        18.5,
+        8.5,
+        27.5
+      ],
+      "het4fam_vs_smollm": [
+        -3.5,
+        -11.0,
+        3.5
+      ]
+    }
+  },
+  "total_elapsed_sec": 678.1
+}
