@@ -1,9 +1,70 @@
 {
   "n_eval": 200,
-  "zeroshot_kv_hit1_pct": 47.5,
-  "zeroshot_kv_recall2_pct": 39.75,
-  "shuffled_kv_hit1_pct": 20.0,
-  "shuffled_kv_recall2_pct": 18.5,
-  "verbatim_hit1_pct": 91.5,
-  "verbatim_recall2_pct": 72.25
+  "eng128_avg_tok": 88.8,
+  "zeroshot_kv_neuralese": {
+    "hit1": {
+      "pct": 47.5,
+      "ci95": [
+        40.5,
+        54.5
+      ]
+    },
+    "recall2": {
+      "pct": 39.75,
+      "ci95": [
+        34.75,
+        44.5
+      ]
+    },
+    "e2e_ms": 174.1
+  },
+  "shuffled_kv_control": {
+    "hit1": {
+      "pct": 20.0,
+      "ci95": [
+        14.5,
+        25.5
+      ]
+    },
+    "recall2": {
+      "pct": 18.5,
+      "ci95": [
+        15.0,
+        21.76
+      ]
+    }
+  },
+  "eng128": {
+    "hit1": {
+      "pct": 85.5,
+      "ci95": [
+        80.5,
+        90.0
+      ]
+    },
+    "recall2": {
+      "pct": 68.75,
+      "ci95": [
+        64.5,
+        73.0
+      ]
+    },
+    "e2e_ms": 3948.5
+  },
+  "verbatim_raw": {
+    "hit1": {
+      "pct": 91.5,
+      "ci95": [
+        87.5,
+        95.0
+      ]
+    },
+    "recall2": {
+      "pct": 72.25,
+      "ci95": [
+        68.5,
+        76.0
+      ]
+    }
+  }
 }

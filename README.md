@@ -47,9 +47,12 @@ All user function names, parameter names, local variables, and docstrings are de
 
 Without any retraining, the exact same checkpoint (`SmolLM2 → Qwen2.5`, pretrained on 50% Python + 50% WikiText-103) transfers zero-shot to 10-document Wikipedia supporting-fact retrieval on `HotpotQA-10Doc` (`n=200`, 2 gold docs + 8 distractors, chance = `20.0%` Hit@1):
 
-- **Zero-Shot RoPE KV Neuralese (`0` words):** **`47.5%` Hit@1** / **`39.75%` Recall@2**
-- **Shuffled KV Control:** `20.0%` Hit@1 / `18.5%` Recall@2 (**`2.4×` above chance**)
-- **Verbatim Raw Text Ceiling:** `91.5%` Hit@1 / `72.25%` Recall@2
+| Method (`HotpotQA-10Doc`, `n=200`, `SmolLM2 → Qwen2.5`) | Hit@1 | Recall@2 | Latency (10 docs) |
+|---|---:|---:|---:|
+| **`Zero-Shot RoPE KV Neuralese`** (`0` words) | **`47.50%`** `[40.5, 54.5]` | **`39.75%`** `[34.8, 44.5]` | **`174.1 ms`** (**`22.7×` faster**) |
+| **`Uncapped English (`Eng-128`, avg 88.8 tok)`** | **`85.50%`** `[80.5, 90.0]` | **`68.75%`** `[64.5, 73.0]` | `3,948.5 ms` |
+| *`Shuffled KV Control`* | *`20.00%`* `[14.5, 25.5]` | *`18.50%`* `[15.0, 21.8]` | *`174.1 ms`* |
+| *`Verbatim Raw Text Ceiling`* | *`91.50%`* `[87.5, 95.0]` | *`72.25%`* `[68.5, 76.0]` | *—* |
 
 ---
 
