@@ -43,16 +43,34 @@ All user function names, parameter names, local variables, and docstrings are de
 
 ---
 
-## Zero-Shot Generalization to `HotpotQA-10Doc` (`n=200`)
+## Zero-Shot Generalization & Memory-Slot Scaling (`K = 16` → `64` → `128`)
+
+### 1. `HotpotQA-10Doc` (`n=200`, `SmolLM2 → Qwen2.5`)
 
 Without any retraining, the exact same checkpoint (`SmolLM2 → Qwen2.5`, pretrained on 50% Python + 50% WikiText-103) transfers zero-shot to 10-document Wikipedia supporting-fact retrieval on `HotpotQA-10Doc` (`n=200`, 2 gold docs + 8 distractors, chance = `20.0%` Hit@1):
 
 | Method (`HotpotQA-10Doc`, `n=200`, `SmolLM2 → Qwen2.5`) | Hit@1 | Recall@2 | Latency (10 docs) |
 |---|---:|---:|---:|
-| **`Zero-Shot RoPE KV Neuralese`** (`0` words) | **`47.50%`** `[40.5, 54.5]` | **`39.75%`** `[34.8, 44.5]` | **`174.1 ms`** (**`22.7×` faster**) |
-| **`Uncapped English (`Eng-128`, avg 88.8 tok)`** | **`85.50%`** `[80.5, 90.0]` | **`68.75%`** `[64.5, 73.0]` | `3,948.5 ms` |
+| **`Zero-Shot RoPE KV Neuralese (K=16)`** (`0` words) | **`47.50%`** `[40.5, 54.5]` | **`39.75%`** `[34.8, 44.5]` | **`174.1 ms`** (**`22.7×` faster**) |
+| **`Zero-Shot RoPE KV Neuralese (K=64)`** (`0` words) | `46.50%` `[39.5, 53.5]` | `39.00%` `[34.0, 44.0]` | `199.3 ms` (`19.8×` faster) |
+| **`Zero-Shot RoPE KV Neuralese (K=128)`** (`0` words) | `41.50%` `[34.5, 48.5]` | `37.25%` `[33.0, 41.5]` | `249.3 ms` (`15.8×` faster) |
+| **`Uncapped English (Eng-128, avg 88.8 tok)`** | **`85.50%`** `[80.5, 90.0]` | **`68.75%`** `[64.5, 73.0]` | `3,948.5 ms` |
 | *`Shuffled KV Control`* | *`20.00%`* `[14.5, 25.5]` | *`18.50%`* `[15.0, 21.8]` | *`174.1 ms`* |
 | *`Verbatim Raw Text Ceiling`* | *`91.50%`* `[87.5, 95.0]` | *`72.25%`* `[68.5, 76.0]` | *—* |
+
+### 2. Memory-Slot Scaling (`K = 16` vs `64` vs `128`, `SmolLM2 → Qwen2.5`)
+
+Each slot transmits `28 layers × 2 (K,V) × 256 dims × fp16 = 28.7 KB`:
+
+| Slots (`K`) | Wire / Doc | `MBPP-8 Standard` | `MBPP-8 Stripped` | `HotpotQA-10Doc` Hit@1 | Latency (`MBPP-8`) |
+|---|---:|---:|---:|---:|---:|
+| **`K = 16`** | `458 KB` | `93.00%` `[89.5, 95.7]` | `64.20%` `[58.4, 70.0]` | **`47.50%`** `[40.5, 54.5]` | **`127 ms`** (`32×` faster) |
+| **`K = 64`** | `1.83 MB` | `94.55%` `[91.4, 97.3]` | **`70.82%`** `[65.4, 76.7]` | `46.50%` `[39.5, 53.5]` | `165 ms` (`25×` faster) |
+| **`K = 128`** | `3.67 MB` | **`94.94%`** `[91.8, 97.7]` | `66.15%` `[60.7, 71.6]` | `41.50%` `[34.5, 48.5]` | `204 ms` (`20×` faster) |
+| **`Uncapped Eng-128`** | `~350 B` | `96.89%` `[94.6, 98.8]` | `77.43%` `[72.4, 82.5]` | `85.50%` `[80.5, 90.0]` | `~4,060 ms` (`1×`) |
+
+- **`K = 64` is the sweet spot on code:** `+6.62 pts` on Stripped (`64.2% → 70.8%`) and `94.55%` on Standard at `25×` lower latency. Beyond `K = 64`, `AdaptiveAvgPool1d(128)` upsamples/repeats tokens on shorter documents (`< 128` tokens), hurting Stripped and HotpotQA.
+- **Why HotpotQA stays flat across `K = 16 / 64 / 128`:** This rules out slot capacity as the main bottleneck — exact rare proper-noun matching across different tokenizers needs more general pretraining data and/or unpooled token-aligned KV projection rather than simply adding more pooled slots.
 
 ---
 
