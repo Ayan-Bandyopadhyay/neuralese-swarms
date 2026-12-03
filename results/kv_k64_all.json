@@ -1,0 +1,106 @@
+{
+  "config": {
+    "k_slots": 64,
+    "steps": 1500,
+    "batch_size": 8,
+    "init_ckpt": "checkpoints/kv_pretrained_smol2qwen.pt",
+    "save_ckpt": "checkpoints/kv_pretrained_k64.pt",
+    "out_json": "results/kv_k64_all.json",
+    "seed": 42
+  },
+  "val_continuation_history": [
+    {
+      "translated_kv_nll": 2.2149,
+      "shuffled_kv_nll": 4.2309,
+      "true_qwen_kv_nll": 2.3871,
+      "nll_gain_over_shuffled": 2.016,
+      "step": 0
+    },
+    {
+      "translated_kv_nll": 2.2183,
+      "shuffled_kv_nll": 4.0008,
+      "true_qwen_kv_nll": 2.3871,
+      "nll_gain_over_shuffled": 1.7825,
+      "step": 250,
+      "train_loss_ma100": 2.4033,
+      "elapsed_sec": 70.8
+    },
+    {
+      "translated_kv_nll": 2.2035,
+      "shuffled_kv_nll": 4.1419,
+      "true_qwen_kv_nll": 2.3871,
+      "nll_gain_over_shuffled": 1.9384,
+      "step": 500,
+      "train_loss_ma100": 2.3185,
+      "elapsed_sec": 142.4
+    },
+    {
+      "translated_kv_nll": 2.1671,
+      "shuffled_kv_nll": 4.1817,
+      "true_qwen_kv_nll": 2.3871,
+      "nll_gain_over_shuffled": 2.0146,
+      "step": 1000,
+      "train_loss_ma100": 2.3031,
+      "elapsed_sec": 265.1
+    },
+    {
+      "translated_kv_nll": 2.1623,
+      "shuffled_kv_nll": 4.2319,
+      "true_qwen_kv_nll": 2.3871,
+      "nll_gain_over_shuffled": 2.0696,
+      "step": 1500,
+      "train_loss_ma100": 2.3382,
+      "elapsed_sec": 386.4
+    }
+  ],
+  "mbpp8_standard": {
+    "acc_pct": 94.55,
+    "ci95": [
+      91.44,
+      97.28
+    ],
+    "shuffled_pct": 11.67,
+    "e2e_ms": 162.9
+  },
+  "mbpp8_stripped": {
+    "acc_pct": 70.82,
+    "ci95": [
+      65.36,
+      76.65
+    ],
+    "shuffled_pct": 12.06,
+    "e2e_ms": 166.0
+  },
+  "hotpot10": {
+    "hit1": {
+      "pct": 46.5,
+      "ci95": [
+        39.5,
+        53.5
+      ]
+    },
+    "recall2": {
+      "pct": 39.0,
+      "ci95": [
+        34.5,
+        43.5
+      ]
+    },
+    "shuffled_hit1": {
+      "pct": 16.0,
+      "ci95": [
+        11.0,
+        21.0
+      ]
+    },
+    "shuffled_recall2": {
+      "pct": 16.5,
+      "ci95": [
+        13.0,
+        20.0
+      ]
+    },
+    "e2e_ms": 199.3
+  },
+  "total_elapsed_sec": 592.4
+}
