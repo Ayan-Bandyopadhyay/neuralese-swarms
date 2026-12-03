@@ -1,0 +1,48 @@
+{
+  "mbpp8_standard": {
+    "verbatim_bayes": {
+      "acc_pct": 98.83,
+      "ci95": [
+        97.28,
+        100.0
+      ]
+    },
+    "eng48_bayes": {
+      "acc_pct": 94.94,
+      "ci95": [
+        92.22,
+        97.28
+      ]
+    },
+    "eng128_bayes": {
+      "acc_pct": 97.28,
+      "ci95": [
+        94.94,
+        98.83
+      ]
+    }
+  },
+  "mbpp8_stripped": {
+    "verbatim_bayes": {
+      "acc_pct": 92.61,
+      "ci95": [
+        89.11,
+        95.72
+      ]
+    },
+    "eng48_bayes": {
+      "acc_pct": 75.49,
+      "ci95": [
+        70.04,
+        80.54
+      ]
+    },
+    "eng128_bayes": {
+      "acc_pct": 76.26,
+      "ci95": [
+        71.2,
+        81.71
+      ]
+    }
+  }
+}

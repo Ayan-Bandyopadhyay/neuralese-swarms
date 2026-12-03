@@ -1,0 +1,143 @@
+{
+  "config": {
+    "anchor_ckpt": "checkpoints/kv_pretrained_smol2qwen.pt",
+    "k_slots": 16,
+    "n_align": 4000,
+    "align_steps": 900,
+    "seed": 42,
+    "out_json": "results/platos_key_kv_swarm.json"
+  },
+  "zero_shot_kv_alignment": {
+    "tinyllama": {
+      "val_mse": 8.09439,
+      "val_cos_k": 0.989,
+      "val_cos_v": 0.9746,
+      "elapsed_sec": 72.9
+    },
+    "olmo2": {
+      "val_mse": 8.11156,
+      "val_cos_k": 0.988,
+      "val_cos_v": 0.9728,
+      "elapsed_sec": 64.1
+    }
+  },
+  "mbpp8_standard": {
+    "smollm_anchor": {
+      "acc_pct": 93.0,
+      "ci95": [
+        89.49,
+        95.72
+      ]
+    },
+    "tinyllama_0shot": {
+      "acc_pct": 91.44,
+      "ci95": [
+        87.94,
+        94.55
+      ]
+    },
+    "olmo2_0shot": {
+      "acc_pct": 89.88,
+      "ci95": [
+        85.99,
+        93.39
+      ]
+    },
+    "het_3family_swarm": {
+      "acc_pct": 90.66,
+      "ci95": [
+        86.77,
+        94.16
+      ]
+    },
+    "shuffled_control": {
+      "acc_pct": 13.23,
+      "ci95": [
+        9.34,
+        17.51
+      ]
+    },
+    "paired_diffs_pct": {
+      "het3fam_vs_shuffled": [
+        77.43,
+        71.6,
+        82.88
+      ],
+      "tinyllama_0shot_vs_smollm": [
+        -1.56,
+        -5.06,
+        1.95
+      ],
+      "olmo2_0shot_vs_smollm": [
+        -3.11,
+        -7.0,
+        0.78
+      ],
+      "het3fam_vs_smollm": [
+        -2.33,
+        -5.84,
+        0.78
+      ]
+    }
+  },
+  "mbpp8_stripped": {
+    "smollm_anchor": {
+      "acc_pct": 64.2,
+      "ci95": [
+        58.37,
+        70.04
+      ]
+    },
+    "tinyllama_0shot": {
+      "acc_pct": 64.98,
+      "ci95": [
+        58.75,
+        70.82
+      ]
+    },
+    "olmo2_0shot": {
+      "acc_pct": 63.04,
+      "ci95": [
+        57.2,
+        68.88
+      ]
+    },
+    "het_3family_swarm": {
+      "acc_pct": 62.65,
+      "ci95": [
+        56.81,
+        68.48
+      ]
+    },
+    "shuffled_control": {
+      "acc_pct": 13.23,
+      "ci95": [
+        9.34,
+        17.51
+      ]
+    },
+    "paired_diffs_pct": {
+      "het3fam_vs_shuffled": [
+        49.42,
+        42.02,
+        56.42
+      ],
+      "tinyllama_0shot_vs_smollm": [
+        0.78,
+        -4.67,
+        6.23
+      ],
+      "olmo2_0shot_vs_smollm": [
+        -1.17,
+        -7.0,
+        4.28
+      ],
+      "het3fam_vs_smollm": [
+        -1.56,
+        -6.61,
+        3.5
+      ]
+    }
+  },
+  "total_elapsed_sec": 433.4
+}

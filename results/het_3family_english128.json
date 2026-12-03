@@ -1,0 +1,74 @@
+{
+  "avg_generated_tokens": {
+    "std": {
+      "smollm": 95.9,
+      "tinyllama": 127.3,
+      "olmo2": 128.0
+    },
+    "str": {
+      "smollm": 87.1,
+      "tinyllama": 127.7,
+      "olmo2": 127.8
+    }
+  },
+  "mbpp8_standard": {
+    "smollm_eng128": {
+      "acc_pct": 96.89,
+      "ci95": [
+        94.55,
+        98.83
+      ]
+    },
+    "tinyllama_eng128": {
+      "acc_pct": 95.72,
+      "ci95": [
+        93.0,
+        98.05
+      ]
+    },
+    "olmo2_eng128": {
+      "acc_pct": 94.55,
+      "ci95": [
+        91.83,
+        97.28
+      ]
+    },
+    "het_3family_eng128": {
+      "acc_pct": 94.16,
+      "ci95": [
+        91.05,
+        96.89
+      ]
+    }
+  },
+  "mbpp8_stripped": {
+    "smollm_eng128": {
+      "acc_pct": 77.43,
+      "ci95": [
+        72.37,
+        82.49
+      ]
+    },
+    "tinyllama_eng128": {
+      "acc_pct": 64.2,
+      "ci95": [
+        57.98,
+        69.65
+      ]
+    },
+    "olmo2_eng128": {
+      "acc_pct": 63.81,
+      "ci95": [
+        57.97,
+        69.27
+      ]
+    },
+    "het_3family_eng128": {
+      "acc_pct": 69.65,
+      "ci95": [
+        63.81,
+        75.1
+      ]
+    }
+  }
+}

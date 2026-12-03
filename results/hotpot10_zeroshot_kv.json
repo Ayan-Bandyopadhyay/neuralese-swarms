@@ -1,0 +1,9 @@
+{
+  "n_eval": 200,
+  "zeroshot_kv_hit1_pct": 47.5,
+  "zeroshot_kv_recall2_pct": 39.75,
+  "shuffled_kv_hit1_pct": 20.0,
+  "shuffled_kv_recall2_pct": 18.5,
+  "verbatim_hit1_pct": 91.5,
+  "verbatim_recall2_pct": 72.25
+}

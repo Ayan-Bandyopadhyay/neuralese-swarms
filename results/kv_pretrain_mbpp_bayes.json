@@ -1,0 +1,20 @@
+{
+  "mbpp8_standard_zeroshot_kv": {
+    "acc_pct": 93.0,
+    "ci95": [
+      89.49,
+      96.11
+    ],
+    "shuffled_pct": 10.51,
+    "e2e_ms": 126.8
+  },
+  "mbpp8_stripped_zeroshot_kv": {
+    "acc_pct": 64.59,
+    "ci95": [
+      58.75,
+      70.43
+    ],
+    "shuffled_pct": 8.56,
+    "e2e_ms": 127.5
+  }
+}
