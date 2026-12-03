@@ -7,6 +7,7 @@ This repository implements **Plato's Key + C2C (Layer-Wise RoPE KV-Cache Univers
   - **Workers:** `SmolLM2-1.7B-Instruct` (24L, HF BPE), `TinyLlama-1.1B-Chat-v1.0` (22L, SentencePiece), `OLMo-2-0425-1B-Instruct` (16L, OLMo-2 BPE)
   - **Coordinator:** `Qwen2.5-1.5B-Instruct` (28L, Qwen BPE)
 - **Zero literal words, zero arbitrary heuristics, zero task-specific training (100% zero-shot on MBPP and HotpotQA).**
+- **Hardware:** All training, alignment, and wall-clock latency measurements were run on a single **NVIDIA A100-SXM4-40GB** GPU (`bfloat16`).
 - **Two-stage $O(N)$ architecture:**
   1. **Anchor Pretraining:** Pretrain a lightweight 28-layer `CrossFamilyKVTranslator` (`18.5M` params) mapping frozen `SmolLM2-1.7B` (24L, pooled to `K = 64` slots) → frozen `Qwen2.5-1.5B`'s 28-layer KV cache with **exact global RoPE rotary embeddings**, using 20,000 unlabeled general Python + WikiText-103 continuation pairs (`val NLL` drops to **`2.162`** vs `4.232` shuffled KV — **`+2.070 nats` / `7.9×` lower perplexity**, edging past `Qwen2.5`'s own full-text KV cache `2.387`).
   2. **Zero-Shot Plato's Key Plug-In (~2–3 min per new family):** Align `TinyLlama-1.1B` (22L, `174s`, `val_cos_K=0.981`) and `OLMo-2-1B` (16L, `108s`, `val_cos_K=0.980`) to the frozen 28-layer `K = 64` KV Hub via pure MSE + Cosine on 4,000 unlabeled texts — **zero `Qwen2.5` backprop, zero task labels**.
