@@ -210,6 +210,7 @@ def main():
     parser.add_argument("--n-align", type=int, default=4000)
     parser.add_argument("--align-steps", type=int, default=900)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--save-dir", type=str, default="")
     parser.add_argument("--out-json", type=str, default="results/platos_key_kv_swarm.json")
     args = parser.parse_args()
 
@@ -305,6 +306,11 @@ def main():
             trans_new, f_tr, tgt_k_tr, tgt_v_tr, f_va, tgt_k_va, tgt_v_va,
             steps=args.align_steps, batch_size=64, lr=1e-3, seed=args.seed, label=fam_key
         )
+        if args.save_dir:
+            os.makedirs(args.save_dir, exist_ok=True)
+            ckpt_p = os.path.join(args.save_dir, f"{fam_key}_k{args.k_slots}.pt")
+            torch.save({"translator": trans_new.state_dict(), "k_slots": args.k_slots, "model_id": model_id}, ckpt_p)
+            print(f"  Saved {fam_key} K={args.k_slots} checkpoint to {ckpt_p}", flush=True)
         fam_std_kvs[fam_key] = compute_translated_kvs(trans_new, f_std, dev, torch.bfloat16)
         fam_str_kvs[fam_key] = compute_translated_kvs(trans_new, f_str, dev, torch.bfloat16)
 

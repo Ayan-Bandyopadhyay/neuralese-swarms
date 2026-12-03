@@ -1,0 +1,227 @@
+{
+  "config": {
+    "k_slots": 64,
+    "n_eval": 100,
+    "smol_ckpt": "checkpoints/kv_pretrained_k64.pt",
+    "tiny_ckpt": "checkpoints/k64_families/tinyllama_k64.pt",
+    "olmo_ckpt": "checkpoints/k64_families/olmo2_k64.pt",
+    "max_new_tokens": 128,
+    "seed": 42,
+    "out_json": "results/kv_generative_mbpp_k64.json"
+  },
+  "worker_encode_ms": {
+    "smollm_k64": 21.2,
+    "tinyllama_k64": 14.1,
+    "olmo2_k64": 11.9,
+    "smollm_eng128_decode": 3113.5
+  },
+  "results": {
+    "smollm_k64_neuralese": {
+      "pass1_pct": 5.0,
+      "ci95": [
+        1.0,
+        10.0
+      ],
+      "qwen_gen_ms": 2763.0
+    },
+    "tinyllama_0shot_k64_neuralese": {
+      "pass1_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "qwen_gen_ms": 2511.8
+    },
+    "olmo2_0shot_k64_neuralese": {
+      "pass1_pct": 1.0,
+      "ci95": [
+        0.0,
+        3.0
+      ],
+      "qwen_gen_ms": 2698.9
+    },
+    "shuffled_kv_control": {
+      "pass1_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "qwen_gen_ms": 2826.9
+    },
+    "eng128_baseline": {
+      "pass1_pct": 28.0,
+      "ci95": [
+        19.0,
+        37.0
+      ],
+      "qwen_gen_ms": 2149.0
+    },
+    "verbatim_ceiling": {
+      "pass1_pct": 53.0,
+      "ci95": [
+        43.0,
+        63.0
+      ],
+      "qwen_gen_ms": 1540.3
+    },
+    "fusion_w1_smollm_desc_only": {
+      "pass1_pct": 1.0,
+      "ci95": [
+        0.0,
+        3.0
+      ],
+      "qwen_gen_ms": 2596.7
+    },
+    "fusion_w2_tinyllama_ex_only": {
+      "pass1_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "qwen_gen_ms": 2570.3
+    },
+    "fusion_2worker_smol_plus_tiny": {
+      "pass1_pct": 6.0,
+      "ci95": [
+        2.0,
+        11.0
+      ],
+      "qwen_gen_ms": 2278.9
+    }
+  },
+  "paired_diffs_pct": {
+    "smol_kv_vs_shuffled": [
+      5.0,
+      1.0,
+      10.0
+    ],
+    "tiny_kv_vs_shuffled": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "olmo_kv_vs_shuffled": [
+      1.0,
+      0.0,
+      3.0
+    ],
+    "fusion_vs_w1_desc_only": [
+      5.0,
+      0.0,
+      11.0
+    ],
+    "fusion_vs_w2_ex_only": [
+      6.0,
+      2.0,
+      11.0
+    ]
+  },
+  "qualitative_samples": [
+    {
+      "task_id": 455,
+      "prompt": "Write a function to check whether the given month number contains 31 days or not.",
+      "header": "def f0(v0):",
+      "smollm_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0):\n    if v0 == 0:\n        return \"The value of v0 is 0\"\n    else:\n        return \"The value of v0 is not 0\"\n\n"
+      },
+      "tinyllama_0shot_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0):\n    \"\"\" This function takes a number v0 and returns the value of v0 squared. \"\"\"\n    return v0 * v0\n\n"
+      },
+      "eng128_baseline": {
+        "passed": false,
+        "code": "def f0(v0):\n    if v0 < 1 or v0 > 12:\n        return False\n    elif v0 == 2:\n        return True\n    elif v0 == 4 or v0 == 6 or v0 == 9 or v0 == 11:\n        return True\n    else:\n        return False\n\n"
+      },
+      "fusion_2worker_smol_plus_tiny": {
+        "passed": false,
+        "code": "def f0(v0):\n    \"\"\" This function takes a number as input and returns the number of days in the month of February if the number is 2, otherwise it returns the number of days in the month of February. \"\"\"\n    if v0 == 2:\n        return 28\n    else:\n        return 29\n\n"
+      }
+    },
+    {
+      "task_id": 57,
+      "prompt": "Write a python function to find the largest number that can be formed with the given list of digits.",
+      "header": "def f0(v0):",
+      "smollm_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0):\n    \"\"\"Given a list of integers, return the largest number that is divisible by all of them. If there is no such number, return -1.\"\"\"\n Python code to solve the problem. \"\"\"\n\n\n"
+      },
+      "tinyllama_0shot_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0):\n    \"\"\" Calculate the time it takes for an object to reach a certain velocity. \"\"\"\n    import math\n    return math.sqrt((v0**2 - 2*v0*v1)/(v0))\n\n"
+      },
+      "eng128_baseline": {
+        "passed": true,
+        "code": "def f0(v0):\n    if not v0:\n        return 0\n    v1 = sorted(v0, reverse=True)\n    return int(''.join(map(str, v1)))\n\n"
+      },
+      "fusion_2worker_smol_plus_tiny": {
+        "passed": false,
+        "code": "def f0(v0):\n    \"\"\" This function takes a list of integers as input and returns the largest number in the list. \"\"\"\n    max_num = max(v0)\n"
+      }
+    },
+    {
+      "task_id": 230,
+      "prompt": "Write a function that takes in a string and character, replaces blank spaces in the string with the character, and returns the string.",
+      "header": "def f0(v0, v1):",
+      "smollm_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0, v1):\n    \"\"\"This function takes two strings and returns a new string with the characters in the second string inserted at the position of the first string. \"\"\"\n    return v0 + v1\n\n"
+      },
+      "tinyllama_0shot_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0, v1):\n    \"\"\" This function takes two strings and returns a string with the first string repeated v1 times. \"\"\"\n    return v0*v1\n\n"
+      },
+      "eng128_baseline": {
+        "passed": false,
+        "code": "def f0(v0, v1):\n    return v0 + v1\n\n"
+      },
+      "fusion_2worker_smol_plus_tiny": {
+        "passed": false,
+        "code": "def f0(v0, v1):\n    \"\"\" This function takes two strings and returns a new string with the first string replaced by the second string. \"\"\"\n    return v0.replace(v0, v1)\n\n"
+      }
+    },
+    {
+      "task_id": 117,
+      "prompt": "Write a function to convert all possible convertible elements in a list of lists to floats.",
+      "header": "def f0(v0):",
+      "smollm_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0):\n    \"\"\"Convert a list of numbers to a list of strings, where each number is rounded to two decimal places. The function takes a list of numbers as input and returns a new list of strings with each number rounded to two decimal places. The function uses the built-in function round() to round each number to two decimal places. The function returns the new list of strings.\"\"\"\n f0(v0) = lambda v0: [str(round(x, 2)) for x in v0]\n\n"
+      },
+      "tinyllama_0shot_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0):\n    \"\"\" Returns the time it takes for a value v0 to reach 0.5 in a linear equation. \"\"\"\n    return 0.5 / v0\n\n"
+      },
+      "eng128_baseline": {
+        "passed": false,
+        "code": "def f0(v0):\n    return [float(i) for i in v0]\n\n"
+      },
+      "fusion_2worker_smol_plus_tiny": {
+        "passed": false,
+        "code": "def f0(v0):\n    \"\"\" Returns a list of all the elements in v0 that are not equal to 0. \"\"\"\n    return [x for x in v0 if x != 0]\n\n"
+      }
+    },
+    {
+      "task_id": 18,
+      "prompt": "Write a function to remove characters from the first string which are present in the second string.",
+      "header": "def f0(v0, v1):",
+      "smollm_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0, v1):\n    \"\"\" Return the first character of v0 that is not equal to v1. If there is no such character, return None. \"\"\"\n    for i in range(len(v0)):\n        if v0[i] != v1:\n            return v0[i]\n    return None\n\n"
+      },
+      "tinyllama_0shot_k64_neuralese": {
+        "passed": false,
+        "code": "def f0(v0, v1):\n    \"\"\" This function takes two arguments, v0 and v1, and returns the value of v0 if v1 is not equal to 0. If v1 is equal to 0, it returns the value of v1. \"\"\"\n    if v1 != 0:\n        return v0\n    else:\n        return v1\n\n"
+      },
+      "eng128_baseline": {
+        "passed": true,
+        "code": "def f0(v0, v1):\n    if len(v1) == 0:\n        return v0\n    else:\n        for i in v0:\n            if i in v1:\n                v0 = v0.replace(i, \"\")\n        return v0\n\n"
+      },
+      "fusion_2worker_smol_plus_tiny": {
+        "passed": false,
+        "code": "def f0(v0, v1):\n    \"\"\" Return the first element of v0 that is not equal to v1. If all elements are equal to v1, return None. \"\"\"\n    for i in range(len(v0)):\n        if v0[i] != v1:\n            return v0[i]\n    return None\n\n"
+      }
+    }
+  ],
+  "total_elapsed_sec": 2675.0
+}
