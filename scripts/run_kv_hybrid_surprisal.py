@@ -468,10 +468,17 @@ def run_mbpp_stripped_eval(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Zero-training Hybrid KV-Cache + Top-M Surprisal Token Benchmark")
-    default_ckpt = (
-        "checkpoints/kv_pretrained_smol2qwen_k64.pt"
-        if os.path.exists("checkpoints/kv_pretrained_smol2qwen_k64.pt")
-        else "checkpoints/kv_pretrained_smol2qwen.pt"
+    # Prefer the K=64 translator written by run_kv_k64_all.py (the name every other script uses).
+    default_ckpt = next(
+        (
+            c
+            for c in (
+                "checkpoints/kv_pretrained_k64.pt",
+                "checkpoints/kv_pretrained_smol2qwen_k64.pt",
+            )
+            if os.path.exists(c)
+        ),
+        "checkpoints/kv_pretrained_smol2qwen.pt",
     )
     ap.add_argument("--ckpt", type=str, default=default_ckpt)
     ap.add_argument("--k-slots", type=int, default=64)
