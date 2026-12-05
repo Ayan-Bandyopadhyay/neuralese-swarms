@@ -1,0 +1,77 @@
+{
+  "ckpt": "checkpoints/kv_pretrained_k64.pt",
+  "k_slots": 64,
+  "m_values": [
+    16,
+    24
+  ],
+  "tasks": [
+    "mbpp_gen"
+  ],
+  "device": "cuda",
+  "mbpp_gen": {
+    "pure_kv_m0": {
+      "pass1": {
+        "pct": 5.0,
+        "ci95": [
+          1.0,
+          10.0
+        ]
+      }
+    },
+    "surprisal_only_m16": {
+      "pass1": {
+        "pct": 13.0,
+        "ci95": [
+          7.0,
+          20.0
+        ]
+      }
+    },
+    "shuf_kv_plus_m16": {
+      "pass1": {
+        "pct": 12.0,
+        "ci95": [
+          6.0,
+          18.0
+        ]
+      }
+    },
+    "hybrid_kv_plus_m16": {
+      "pass1": {
+        "pct": 17.0,
+        "ci95": [
+          10.0,
+          25.0
+        ]
+      }
+    },
+    "surprisal_only_m24": {
+      "pass1": {
+        "pct": 15.0,
+        "ci95": [
+          9.0,
+          23.0
+        ]
+      }
+    },
+    "shuf_kv_plus_m24": {
+      "pass1": {
+        "pct": 11.0,
+        "ci95": [
+          5.0,
+          17.0
+        ]
+      }
+    },
+    "hybrid_kv_plus_m24": {
+      "pass1": {
+        "pct": 17.0,
+        "ci95": [
+          10.0,
+          25.0
+        ]
+      }
+    }
+  }
+}

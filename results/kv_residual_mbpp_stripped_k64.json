@@ -1,0 +1,60 @@
+{
+  "pure_kv": {
+    "pct": 68.48,
+    "ci95": [
+      62.65,
+      74.32
+    ]
+  },
+  "surprisal_only": {
+    "pct": 81.32,
+    "ci95": [
+      76.26,
+      85.61
+    ]
+  },
+  "shuf_wbk": {
+    "pct": 47.08,
+    "ci95": [
+      41.25,
+      52.92
+    ]
+  },
+  "wbk_hybrid": {
+    "pct": 83.27,
+    "ci95": [
+      78.6,
+      87.94
+    ]
+  },
+  "paired_wbk_vs_surprisal": {
+    "diff_pts": 1.95,
+    "ci95_pts": [
+      -2.72,
+      6.61
+    ],
+    "p_mcnemar": 0.5224,
+    "oracle_union_pct": 89.88,
+    "counts": {
+      "both_ok": 192,
+      "only_a": 22,
+      "only_b": 17,
+      "both_wrong": 26
+    }
+  },
+  "paired_wbk_vs_shuf": {
+    "diff_pts": 36.19,
+    "ci95_pts": [
+      29.18,
+      43.2
+    ],
+    "p_mcnemar": 0.0,
+    "oracle_union_pct": 88.33,
+    "counts": {
+      "both_ok": 108,
+      "only_a": 106,
+      "only_b": 13,
+      "both_wrong": 30
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "pure_kv": {
+    "pct": 0.61,
+    "ci95": [
+      0.0,
+      1.83
+    ]
+  },
+  "surprisal_only": {
+    "pct": 17.07,
+    "ci95": [
+      11.59,
+      22.56
+    ]
+  },
+  "shuf_wbk": {
+    "pct": 6.1,
+    "ci95": [
+      2.44,
+      9.76
+    ]
+  },
+  "wbk_hybrid": {
+    "pct": 4.88,
+    "ci95": [
+      1.83,
+      8.54
+    ]
+  },
+  "verbatim_ceiling": {
+    "pct": 28.05,
+    "ci95": [
+      21.34,
+      34.76
+    ]
+  },
+  "n_eval": 164,
+  "paired_wbk_vs_surprisal": {
+    "diff_pts": -12.2,
+    "ci95_pts": [
+      -17.68,
+      -6.71
+    ],
+    "p_mcnemar": 4e-05,
+    "oracle_union_pct": 18.29,
+    "counts": {
+      "both_ok": 6,
+      "only_a": 2,
+      "only_b": 22,
+      "both_wrong": 134
+    }
+  },
+  "paired_wbk_vs_shuf": {
+    "diff_pts": -1.22,
+    "ci95_pts": [
+      -4.88,
+      2.44
+    ],
+    "p_mcnemar": 0.75391,
+    "oracle_union_pct": 8.54,
+    "counts": {
+      "both_ok": 4,
+      "only_a": 4,
+      "only_b": 6,
+      "both_wrong": 150
+    }
+  }
+}

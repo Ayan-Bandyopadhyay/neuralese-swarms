@@ -1,0 +1,64 @@
+{
+  "config": {
+    "stage": "train",
+    "init_ckpt": "checkpoints/kv_pretrained_k64.pt",
+    "save_ckpt": "checkpoints/kv_wbk_residual_k64.pt",
+    "ckpt": "checkpoints/kv_wbk_residual_k64.pt",
+    "k_slots": 64,
+    "steps": 800,
+    "batch_size": 8,
+    "lr": 0.0002,
+    "eval_tasks": "mbpp_stripped,hotpot_notitle,mbpp_gen,humaneval,gsm8k",
+    "seed": 42
+  },
+  "val_hist": [
+    {
+      "words_only": 2.7808,
+      "wbk_hybrid": 2.5829,
+      "wbk_shuffled": 3.0334,
+      "gain_over_words_only": 0.1979,
+      "gain_over_shuffled": 0.4505,
+      "step": 0
+    },
+    {
+      "words_only": 2.7808,
+      "wbk_hybrid": 2.3474,
+      "wbk_shuffled": 3.1753,
+      "gain_over_words_only": 0.4334,
+      "gain_over_shuffled": 0.8279,
+      "step": 200,
+      "train_loss_ma100": 2.2039,
+      "elapsed_sec": 78.6
+    },
+    {
+      "words_only": 2.7808,
+      "wbk_hybrid": 2.3302,
+      "wbk_shuffled": 3.204,
+      "gain_over_words_only": 0.4506,
+      "gain_over_shuffled": 0.8738,
+      "step": 400,
+      "train_loss_ma100": 2.1421,
+      "elapsed_sec": 143.7
+    },
+    {
+      "words_only": 2.7808,
+      "wbk_hybrid": 2.3228,
+      "wbk_shuffled": 3.2437,
+      "gain_over_words_only": 0.458,
+      "gain_over_shuffled": 0.9209,
+      "step": 600,
+      "train_loss_ma100": 2.182,
+      "elapsed_sec": 210.9
+    },
+    {
+      "words_only": 2.7808,
+      "wbk_hybrid": 2.3209,
+      "wbk_shuffled": 3.2647,
+      "gain_over_words_only": 0.4599,
+      "gain_over_shuffled": 0.9438,
+      "step": 800,
+      "train_loss_ma100": 2.1136,
+      "elapsed_sec": 277.9
+    }
+  ]
+}
